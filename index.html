@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐯 CASSE le tigre</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #ffffff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 10px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .game-container {
+      max-width: 100%;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      padding: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      position: relative;
+      border: 2px solid rgba(255, 165, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 1.6em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .instructions {
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    .instructions h2 {
+      font-size: 1.2em;
+      margin-bottom: 5px;
+    }
+
+    .instructions p {
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+
+    .tiger-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      margin: 15px 0;
+    }
+
+    .tiger {
+      width: 180px;
+      height: 160px;
+      background-image: url('https://i.ibb.co/twqRpLzX/IMG-7720-Photoroom.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      position: relative;
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 0 15px rgba(255, 165, 0, 0.7));
+      z-index: 5;
+    }
+
+    .tiger.level1 {
+      filter: drop-shadow(0 0 15px rgba(0, 255, 0, 0.7)) brightness(1.1);
+    }
+
+    .tiger.level2 {
+      filter: drop-shadow(0 0 20px rgba(0, 150, 255, 0.8)) brightness(1.1);
+    }
+
+    .tiger.level3 {
+      filter: drop-shadow(0 0 25px rgba(255, 0, 0, 0.8)) brightness(1.1);
+      animation: redGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes redGlow {
+      0% {
+        filter: drop-shadow(0 0 25px rgba(255, 0, 0, 0.8)) brightness(1.1) hue-rotate(330deg);
+      }
+      100% {
+        filter: drop-shadow(0 0 35px rgba(255, 50, 50, 1)) brightness(1.3) hue-rotate(320deg);
+      }
+    }
+
+    .tiger.hit {
+      animation: lightHit 0.4s ease-out;
+    }
+
+    .tiger.heavy-hit {
+      animation: heavyHit 0.6s ease-out;
+    }
+
+    .tiger.critical-hit {
+      animation: criticalHit 0.8s ease-out;
+    }
+
+    .tiger.mega-hit {
+      animation: megaHit 1.2s ease-out;
+    }
+
+    .tiger.ultra-hit {
+      animation: ultraHit 1.5s ease-out;
+    }
+
+    .tiger.cracked {
+      filter: brightness(0.7) drop-shadow(0 0 15px rgba(255, 0, 0, 0.8));
+      animation: redPulse 1s infinite;
+    }
+
+    .tiger.broken {
+      opacity: 0.3;
+      filter: grayscale(100%) brightness(0.3);
+      animation: knockout 1.5s ease-out forwards;
+    }
+
+    @keyframes lightHit {
+      0% {
+        transform: translateX(0) rotate(0deg);
+      }
+      25% {
+        transform: translateX(-10px) rotate(-5deg);
+      }
+      50% {
+        transform: translateX(5px) rotate(3deg);
+      }
+      75% {
+        transform: translateX(-3px) rotate(-2deg);
+      }
+      100% {
+        transform: translateX(0) rotate(0deg);
+      }
+    }
+
+    @keyframes heavyHit {
+      0% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+      20% {
+        transform: translateX(-15px) rotate(-10deg) scale(0.95);
+      }
+      40% {
+        transform: translateX(8px) rotate(5deg) scale(1.05);
+      }
+      60% {
+        transform: translateX(-4px) rotate(-3deg) scale(0.98);
+      }
+      80% {
+        transform: translateX(2px) rotate(2deg) scale(1.02);
+      }
+      100% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes criticalHit {
+      0% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+      15% {
+        transform: translateX(-20px) rotate(-15deg) scale(0.9);
+      }
+      30% {
+        transform: translateX(12px) rotate(10deg) scale(1.1);
+      }
+      45% {
+        transform: translateX(-8px) rotate(-6deg) scale(0.95);
+      }
+      60% {
+        transform: translateX(5px) rotate(4deg) scale(1.05);
+      }
+      75% {
+        transform: translateX(-3px) rotate(-2deg) scale(0.98);
+      }
+      90% {
+        transform: translateX(1px) rotate(1deg) scale(1.02);
+      }
+      100% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes megaHit {
+      0% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+      10% {
+        transform: translateX(-25px) rotate(-20deg) scale(0.85);
+      }
+      20% {
+        transform: translateX(15px) rotate(12deg) scale(1.15);
+      }
+      30% {
+        transform: translateX(-12px) rotate(-8deg) scale(0.9);
+      }
+      40% {
+        transform: translateX(8px) rotate(6deg) scale(1.1);
+      }
+      50% {
+        transform: translateX(-6px) rotate(-4deg) scale(0.95);
+      }
+      60% {
+        transform: translateX(4px) rotate(3deg) scale(1.05);
+      }
+      70% {
+        transform: translateX(-2px) rotate(-2deg) scale(0.98);
+      }
+      80% {
+        transform: translateX(1px) rotate(1deg) scale(1.02);
+      }
+      90% {
+        transform: translateX(-0.5px) rotate(-0.5deg) scale(0.99);
+      }
+      100% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes ultraHit {
+      0% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+      8% {
+        transform: translateX(-30px) rotate(-25deg) scale(0.8);
+      }
+      16% {
+        transform: translateX(20px) rotate(15deg) scale(1.2);
+      }
+      24% {
+        transform: translateX(-15px) rotate(-12deg) scale(0.85);
+      }
+      32% {
+        transform: translateX(12px) rotate(10deg) scale(1.15);
+      }
+      40% {
+        transform: translateX(-8px) rotate(-8deg) scale(0.9);
+      }
+      48% {
+        transform: translateX(6px) rotate(5deg) scale(1.1);
+      }
+      56% {
+        transform: translateX(-4px) rotate(-4deg) scale(0.95);
+      }
+      64% {
+        transform: translateX(3px) rotate(3deg) scale(1.05);
+      }
+      72% {
+        transform: translateX(-2px) rotate(-2deg) scale(0.98);
+      }
+      80% {
+        transform: translateX(1px) rotate(1deg) scale(1.02);
+      }
+      88% {
+        transform: translateX(-0.5px) rotate(-0.5deg) scale(0.99);
+      }
+      96% {
+        transform: translateX(0.3px) rotate(0.3deg) scale(1.01);
+      }
+      100% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes knockout {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      30% {
+        transform: translateY(-10px) rotate(-15deg) scale(0.95);
+        opacity: 0.9;
+      }
+      70% {
+        transform: translateY(40px) rotate(-90deg) scale(0.8);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(60px) rotate(-90deg) scale(0.7);
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes redPulse {
+      0%,
+      100% {
+        filter: brightness(0.7) drop-shadow(0 0 15px rgba(255, 0, 0, 0.8));
+      }
+      50% {
+        filter: brightness(0.5) drop-shadow(0 0 25px rgba(255, 0, 0, 1));
+      }
+    }
+
+    .screen-shake {
+      animation: screenShake 0.4s ease-out;
+    }
+
+    .mega-shake {
+      animation: megaShake 0.8s ease-out;
+    }
+
+    .ultra-shake {
+      animation: ultraShake 1.2s ease-out;
+    }
+
+    @keyframes screenShake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      25% {
+        transform: translateX(-3px);
+      }
+      75% {
+        transform: translateX(3px);
+      }
+    }
+
+    @keyframes megaShake {
+      0%,
+      100% {
+        transform: translateX(0) translateY(0);
+      }
+      10% {
+        transform: translateX(-5px) translateY(-2px);
+      }
+      20% {
+        transform: translateX(5px) translateY(2px);
+      }
+      30% {
+        transform: translateX(-4px) translateY(-1px);
+      }
+      40% {
+        transform: translateX(4px) translateY(1px);
+      }
+      50% {
+        transform: translateX(-3px) translateY(-1px);
+      }
+      60% {
+        transform: translateX(3px) translateY(1px);
+      }
+      70% {
+        transform: translateX(-2px) translateY(-0.5px);
+      }
+      80% {
+        transform: translateX(2px) translateY(0.5px);
+      }
+    }
+
+    @keyframes ultraShake {
+      0%,
+      100% {
+        transform: translateX(0) translateY(0);
+      }
+      5% {
+        transform: translateX(-8px) translateY(-3px);
+      }
+      10% {
+        transform: translateX(8px) translateY(3px);
+      }
+      15% {
+        transform: translateX(-6px) translateY(-2px);
+      }
+      20% {
+        transform: translateX(6px) translateY(2px);
+      }
+      25% {
+        transform: translateX(-4px) translateY(-1px);
+      }
+      30% {
+        transform: translateX(4px) translateY(1px);
+      }
+      35% {
+        transform: translateX(-3px) translateY(-1px);
+      }
+      40% {
+        transform: translateX(3px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-0.5px);
+      }
+      50% {
+        transform: translateX(2px) translateY(0.5px);
+      }
+      55% {
+        transform: translateX(-1px) translateY(-0.2px);
+      }
+      60% {
+        transform: translateX(1px) translateY(0.2px);
+      }
+    }
+
+    .impact-effect {
+      position: absolute;
+      font-size: 1.5em;
+      pointer-events: none;
+      z-index: 3;
+      animation: impactPop 1s ease-out forwards;
+      opacity: 0;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+    }
+
+    @keyframes impactPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(0);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1.3) translateY(-10px);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1) translateY(-30px);
+      }
+    }
+
+    .hammer {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: bottom center;
+    }
+
+    .hammer-head {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(45deg, #8B4513, #A0522D, #8B4513);
+      border-radius: 4px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hammer-handle {
+      position: absolute;
+      width: 4px;
+      height: 30px;
+      background: linear-gradient(to bottom, #D2691E, #8B4513);
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hammer-hit {
+      animation: hammerSwing 0.6s ease-out forwards;
+    }
+
+    @keyframes hammerSwing {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -100%) rotate(-25deg) scale(0.8);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -100%) rotate(10deg) scale(1);
+      }
+      40% {
+        transform: translate(-50%, -100%) rotate(-8deg) scale(1.1);
+      }
+      60% {
+        transform: translate(-50%, -100%) rotate(4deg) scale(1);
+      }
+      80% {
+        transform: translate(-50%, -100%) rotate(-2deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -100%) rotate(0deg) scale(0.8);
+      }
+    }
+
+    .special-attack {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .special-attack.active {
+      animation: specialAttackAnim 1s ease-out forwards;
+    }
+
+    @keyframes specialAttackAnim {
+      0% {
+        opacity: 0;
+        transform: translateY(-50%) translateX(-50px) scale(0.5);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0) scale(1);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-50%) translateX(20px) scale(0.8);
+      }
+    }
+
+    .attack-modes {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .attack-mode-image {
+      width: 70px;
+      height: 70px;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      position: relative;
+    }
+
+    .attack-mode-image:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .attack-mode-image.active {
+      border-color: #fff;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .attack-mode-image img {
+      width: 35px;
+      height: 35px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    }
+
+    .attack-mode-label {
+      font-size: 10px;
+      margin-top: 3px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .controls {
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(45deg, #ff6b9d, #c44569);
+      color: #ffffff;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(45deg, #ff8c00, #ff6b9d);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #resetBtn {
+      background: linear-gradient(45deg, #555, #777);
+    }
+
+    #resetBtn:hover {
+      background: linear-gradient(45deg, #777, #999);
+    }
+
+    #message {
+      margin: 10px 0;
+      font-size: 0.9em;
+      font-weight: bold;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      min-height: 20px;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .popup-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-content {
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.95), rgba(255, 140, 0, 0.95));
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      transform: scale(0.7);
+      transition: transform 0.4s ease;
+      position: relative;
+    }
+
+    .popup-overlay.active .popup-content {
+      transform: scale(1);
+    }
+
+    .popup-content h3 {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+    }
+
+    .popup-reward-image {
+      width: 100px;
+      height: 100px;
+      margin: 10px auto;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .popup-reward-text {
+      font-size: 1em;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .popup-victory-message {
+      font-size: 1.1em;
+      margin: 10px 0;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.7);
+      font-weight: bold;
+    }
+
+    .popup-close-btn {
+      padding: 8px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(45deg, #ff6b9d, #c44569);
+      color: #ffffff;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .popup-close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(45deg, #ff8c00, #ff6b9d);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .coins-display {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(45deg, #ff6b9d, #ff8c00);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      animation: coinPop 1s ease;
+      pointer-events: none;
+      z-index: 4;
+      font-size: 0.8em;
+    }
+
+    @keyframes coinPop {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(15px) scale(0.5);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-8px) scale(1.1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-25px) scale(1);
+      }
+    }
+
+    .combo-indicator {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: linear-gradient(45deg, #ff6b9d, #c44569);
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-weight: bold;
+      font-size: 0.8em;
+      display: none;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .difficulty-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .difficulty-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .difficulty-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .difficulty-btn:hover::before {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .difficulty-btn.level1 {
+      background-image: url('https://i.ibb.co/WvbQb5FL/IMG-7719-Photoroom.png');
+    }
+
+    .difficulty-btn.level2 {
+      background-image: url('https://i.ibb.co/vxKqg4m7/IMG-7717-Photoroom.png');
+    }
+
+    .difficulty-btn.level3 {
+      background-image: url('https://i.ibb.co/YTYp66G9/IMG-7718-Photoroom.png');
+    }
+
+    .difficulty-btn.active {
+      border-color: #ff8c00;
+      box-shadow: 0 0 15px rgba(255, 140, 0, 0.8);
+      transform: scale(1.1);
+    }
+
+    .difficulty-btn.active::before {
+      background: rgba(255, 140, 0, 0.2);
+    }
+
+    .hp-counter {
+      background: linear-gradient(45deg, #ff6b9d, #c44569);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      margin: 10px auto;
+      max-width: 150px;
+      text-align: center;
+    }
+
+    .hp-counter .hp-label {
+      font-size: 10px;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .hp-counter .hp-value {
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .jackpot-square,
+    .drop-square {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 8px;
+      padding: 10px;
+      border: 2px solid;
+      box-shadow: 0 0 8px;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 5px 0;
+    }
+
+    .jackpot-square {
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+    }
+
+    .drop-square {
+      border-color: rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+    }
+
+    .jackpot-square-title {
+      font-size: 0.9em;
+      margin-bottom: 5px;
+      color: #FFD700;
+      text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+
+    .drop-square-title {
+      font-size: 0.9em;
+      margin-bottom: 5px;
+      color: #00FFFF;
+      text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+    }
+
+    .jackpot-square-amount {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #FFD700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+      margin-bottom: 5px;
+    }
+
+    .drop-square-amount {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #00FFFF;
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+      margin-bottom: 5px;
+    }
+
+    .jackpot-square-progress-container,
+    .drop-square-progress-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 5px 0;
+    }
+
+    .jackpot-square-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #FFD700, #FFA500, #FF8C00);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drop-square-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00FFFF, #0080FF, #0040FF);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .jackpot-square-progress-bar::after,
+    .drop-square-progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .difficulty-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 15px;
+      font-weight: bold;
+      margin: 5px 0;
+      color: #ffffff;
+    }
+
+    .difficulty-badge.level1 {
+      background: linear-gradient(45deg, #4CAF50, #8BC34A);
+    }
+
+    .difficulty-badge.level2 {
+      background: linear-gradient(45deg, #03A9F4, #00BCD4);
+    }
+
+    .difficulty-badge.level3 {
+      background: linear-gradient(45deg, #F44336, #E91E63);
+    }
+
+    .particles-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #ff8c00;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Styles pour les écrans plus larges */
+    @media (min-width: 500px) {
+      .game-container {
+        max-width: 450px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container" id="gameContainer">
+    <div class="combo-indicator" id="comboIndicator">COMBO x0</div>
+
+    <h1>🐯 CASSE le tigre !</h1>
+
+    <div class="hp-counter" id="hpCounter">
+      <span class="hp-label">Points de vie restants</span>
+      <span class="hp-value" id="hpValue">5000 / 5000</span>
+    </div>
+
+    <div class="jackpot-square">
+      <div class="jackpot-square-title">JACKPOT</div>
+      <div class="jackpot-square-amount" id="jackpotAmount">1 000 🌹</div>
+      <div class="jackpot-square-progress-container">
+        <div class="jackpot-square-progress-bar" id="jackpotProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="tiger-container">
+      <div class="special-attack" id="specialAttack"></div>
+      <div class="tiger" id="tiger"></div>
+      <div class="particles-container" id="particlesContainer"></div>
+    </div>
+
+    <div class="drop-square">
+      <div class="drop-square-title">POOL DE DROP</div>
+      <div class="drop-square-amount" id="dropPoolAmount">0 🌹</div>
+      <div class="drop-square-progress-container">
+        <div class="drop-square-progress-bar" id="dropPoolProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="difficulty-selector">
+      <div class="difficulty-btn level1 active" data-difficulty="level1" title="Niveau 1 - 5000 HP"></div>
+      <div class="difficulty-btn level2" data-difficulty="level2" title="Niveau 2 - 20000 HP"></div>
+      <div class="difficulty-btn level3" data-difficulty="level3" title="Niveau 3 - 60000 HP"></div>
+    </div>
+
+    <div class="instructions">
+      <h2>🐯 Dompte le Tigre Magique et Gagne le Trésor ! 🐯</h2>
+      <p>Un Coup = Un Point de Vie en Moins</p>
+    </div>
+
+    <div class="attack-modes">
+      <div id="mode1" class="attack-mode-image active">
+        <img src="https://i.ibb.co/WNXDxn2y/IMG-7354-Photoroom.png" alt="Rose - 1 coup">
+        <div class="attack-mode-label">1 coup</div>
+      </div>
+      <div id="mode10" class="attack-mode-image">
+        <img src="https://i.ibb.co/7JsBRrCn/IMG-5885.png" alt="Rosa - 10 coups">
+        <div class="attack-mode-label">10 coups</div>
+      </div>
+      <div id="mode30" class="attack-mode-image">
+        <img src="https://i.ibb.co/8DMJ0cxy/IMG-7355-Photoroom.png" alt="Donuts - 30 coups">
+        <div class="attack-mode-label">30 coups</div>
+      </div>
+      <div id="mode100" class="attack-mode-image">
+        <img src="https://i.ibb.co/C5M6DHcS/IMG-7356-Photoroom.png" alt="Coeurs - 100 coups">
+        <div class="attack-mode-label">100 coups</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="attackBtn">Attaquer (1 coup)</button>
+      <button id="resetBtn">Nouveau Tigre</button>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <div class="popup-overlay" id="victoryPopup">
+    <div class="popup-content">
+      <h3>🎉 Tigre Magique Dompté ! 🎉</h3>
+      <div id="popupRewardImage" class="popup-reward-image"></div>
+      <p id="popupRewardText" class="popup-reward-text"></p>
+      <div id="popupVictoryMessage" class="popup-victory-message"></div>
+      <button class="popup-close-btn" id="closePopupBtn">Continuer</button>
+    </div>
+  </div>
+
+  <script>
+    let maxHP, currentHP, coupCounter, totalHits;
+    let hitsUntilCoin = 4;
+    let attackMode = 1;
+    let rosesEarnedThisDiamond = 0;
+    let combo = 0;
+    let lastHitTime = 0;
+    let isAttacking = false;
+    let audioContext = null;
+    let currentDifficulty = "level1";
+
+    // Variables pour le jackpot
+    let jackpotAmount = 1000;
+    let jackpotProgress = 0;
+    let jackpotHitsCounter = 0;
+
+    // Variables pour le pool de drop
+    let dropPoolAmount = 0;
+    let dropPoolHitsCounter = 0;
+    let dropPoolProgress = 0;
+
+    const tiger = document.getElementById("tiger");
+    const message = document.getElementById("message");
+    const attackBtn = document.getElementById("attackBtn");
+    const gameContainer = document.getElementById("gameContainer");
+    const comboIndicator = document.getElementById("comboIndicator");
+    const particlesContainer = document.getElementById("particlesContainer");
+    const hpValue = document.getElementById("hpValue");
+    const specialAttack = document.getElementById("specialAttack");
+
+    // Éléments de la popup
+    const victoryPopup = document.getElementById("victoryPopup");
+    const popupRewardImage = document.getElementById("popupRewardImage");
+    const popupRewardText = document.getElementById("popupRewardText");
+    const popupVictoryMessage = document.getElementById("popupVictoryMessage");
+    const closePopupBtn = document.getElementById("closePopupBtn");
+
+    // Éléments du jackpot
+    const jackpotAmountElement = document.getElementById("jackpotAmount");
+    const jackpotProgressBar = document.getElementById("jackpotProgressBar");
+
+    // Éléments du pool de drop
+    const dropPoolAmountElement = document.getElementById("dropPoolAmount");
+    const dropPoolProgressBar = document.getElementById("dropPoolProgressBar");
+
+    const impactEffects = ["💥", "🔥", "⭐", "💫", "✨", "💢"];
+
+    // Système audio simplifié
+    function initAudioContext() {
+      try {
+        if (!audioContext) {
+          audioContext = new(window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+        return audioContext;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createSound(frequency, duration, type = 'sine', volume = 0.15) {
+      const context = initAudioContext();
+      if (!context) return;
+
+      try {
+        const oscillator = context.createOscillator();
+        const gainNode = context.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(context.destination);
+
+        oscillator.frequency.value = frequency;
+        oscillator.type = type;
+
+        gainNode.gain.setValueAtTime(volume, context.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + duration);
+
+        oscillator.start(context.currentTime);
+        oscillator.stop(context.currentTime + duration);
+      } catch (e) {
+        // Silence en cas d'erreur
+      }
+    }
+
+    function playHitSound() {
+      createSound(800, 0.1, 'square');
+      setTimeout(() => createSound(400, 0.05, 'triangle'), 50);
+    }
+
+    function playCrackSound() {
+      createSound(200, 0.3, 'sawtooth');
+      setTimeout(() => createSound(150, 0.2, 'sawtooth'), 100);
+    }
+
+    function playBreakSound() {
+      createSound(100, 0.5, 'sawtooth');
+      setTimeout(() => createSound(300, 0.3, 'square'), 100);
+      setTimeout(() => createSound(600, 0.2, 'sine'), 200);
+    }
+
+    // Fonction pour créer un marteau animé
+    function createHammer() {
+      const hammer = document.createElement('div');
+      hammer.className = 'hammer';
+
+      const hammerHead = document.createElement('div');
+      hammerHead.className = 'hammer-head';
+
+      const hammerHandle = document.createElement('div');
+      hammerHandle.className = 'hammer-handle';
+
+      hammer.appendChild(hammerHead);
+      hammer.appendChild(hammerHandle);
+
+      // Positionner le marteau au-dessus du tigre
+      const tigerRect = tiger.getBoundingClientRect();
+      const containerRect = tiger.parentElement.getBoundingClientRect();
+
+      hammer.style.left = (tigerRect.left + tigerRect.width / 2 - containerRect.left) + 'px';
+      hammer.style.top = (tigerRect.top - containerRect.top) + 'px';
+
+      tiger.parentElement.appendChild(hammer);
+
+      return hammer;
+    }
+
+    // Fonction pour animer le marteau
+    function animateHammer() {
+      const hammer = createHammer();
+      hammer.classList.add('hammer-hit');
+
+      // Supprimer le marteau après l'animation
+      setTimeout(() => {
+        if (hammer.parentElement) {
+          hammer.parentElement.removeChild(hammer);
+        }
+      }, 600);
+    }
+
+    // Fonction pour créer des particules d'impact
+    function createHitParticles() {
+      for (let i = 0; i < 6; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+
+        const tigerRect = tiger.getBoundingClientRect();
+        const containerRect = tiger.parentElement.getBoundingClientRect();
+
+        particle.style.left = (tigerRect.left + tigerRect.width / 2 - containerRect.left + (Math.random() * 40 - 20)) + 'px';
+        particle.style.top = (tigerRect.top + tigerRect.height / 2 - containerRect.top + (Math.random() * 40 - 20)) + 'px';
+
+        particlesContainer.appendChild(particle);
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 20 + Math.random() * 30;
+
+        particle.animate([
+          {
+            transform: 'scale(1)',
+            opacity: 1
+          },
+          {
+            transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`,
+            opacity: 0
+          }
+        ], {
+          duration: 400 + Math.random() * 200,
+          easing: 'ease-out'
+        }).onfinish = () => particle.remove();
+      }
+    }
+
+    // Fonction pour animer l'attaque spéciale
+    function animateSpecialAttack() {
+      // Créer l'élément d'attaque spéciale s'il n'existe pas
+      if (!specialAttack.style.backgroundImage) {
+        specialAttack.style.backgroundImage = "url('https://i.gifer.com/37Ft.gif')";
+        specialAttack.style.backgroundSize = "contain";
+        specialAttack.style.backgroundRepeat = "no-repeat";
+        specialAttack.style.backgroundPosition = "center";
+      }
+
+      // Activer l'animation
+      specialAttack.classList.add('active');
+
+      // Désactiver l'animation après qu'elle soit terminée
+      setTimeout(() => {
+        specialAttack.classList.remove('active');
+      }, 1000);
+    }
+
+    function createImpactEffect() {
+      const effect = document.createElement('div');
+      effect.className = 'impact-effect';
+      effect.textContent = impactEffects[Math.floor(Math.random() * impactEffects.length)];
+      effect.style.left = (Math.random() * 70 + 15) + '%';
+      effect.style.top = (Math.random() * 50 + 25) + '%';
+
+      document.querySelector('.tiger-container').appendChild(effect);
+
+      setTimeout(() => {
+        effect.remove();
+      }, 1000);
+    }
+
+    function updateCombo() {
+      const currentTime = Date.now();
+      if (currentTime - lastHitTime > 2000) {
+        combo = 0;
+      }
+      combo++;
+      lastHitTime = currentTime;
+
+      if (combo >= 3) {
+        comboIndicator.textContent = `COMBO x${combo}`;
+        comboIndicator.style.display = 'block';
+      }
+    }
+
+    // Fonction pour mettre à jour le jackpot
+    function updateJackpot() {
+      jackpotAmountElement.textContent = jackpotAmount.toLocaleString() + " 🌹";
+      jackpotProgressBar.style.width = jackpotProgress + "%";
+    }
+
+    // Fonction pour mettre à jour le pool de drop
+    function updateDropPool() {
+      dropPoolAmountElement.textContent = dropPoolAmount.toLocaleString() + " 🌹";
+      dropPoolProgressBar.style.width = dropPoolProgress + "%";
+    }
+
+    // Fonction pour vérifier si le jackpot est gagné
+    function checkJackpot() {
+      // Vérifier si on a atteint 100 coups pour ajouter 5 roses au jackpot
+      if (jackpotHitsCounter >= 100) {
+        jackpotAmount += 5;
+        jackpotHitsCounter = 0;
+        jackpotProgress = 0;
+
+        // Mettre à jour l'affichage
+        updateJackpot();
+
+        // Vérifier si on gagne le jackpot (1 chance sur 5 millions)
+        if (Math.random() < 1 / 5000000) {
+          // Simuler un gain de jackpot
+          message.textContent = "🎰 FÉLICITATIONS ! Vous avez gagné le JACKPOT ! 🎰";
+          setTimeout(() => {
+            message.textContent = "Continuez à jouer !";
+          }, 5000);
+          
+          // Réinitialiser le jackpot
+          jackpotAmount = 1000;
+          updateJackpot();
+        }
+      } else {
+        // Mettre à jour la progression
+        jackpotProgress = (jackpotHitsCounter / 100) * 100;
+        updateJackpot();
+      }
+    }
+
+    // Fonction pour vérifier si le pool de drop est gagné
+    function checkDropPool() {
+      // Vérifier si on a atteint 100 coups pour ajouter 5 roses au pool de drop
+      if (dropPoolHitsCounter >= 100) {
+        dropPoolAmount += 5;
+        dropPoolHitsCounter = 0;
+        dropPoolProgress = 0;
+
+        // Mettre à jour l'affichage
+        updateDropPool();
+
+        // Vérifier si on gagne le pool de drop (1 chance sur 500)
+        if (Math.random() < 1 / 500) {
+          // Simuler un gain de pool de drop
+          message.textContent = "💎 FÉLICITATIONS ! Vous avez gagné le POOL DE DROP ! 💎";
+          setTimeout(() => {
+            message.textContent = "Continuez à jouer !";
+          }, 5000);
+          
+          // Réinitialiser le pool de drop
+          dropPoolAmount = 0;
+          updateDropPool();
+        }
+      } else {
+        // Mettre à jour la progression
+        dropPoolProgress = (dropPoolHitsCounter / 100) * 100;
+        updateDropPool();
+      }
+    }
+
+    // Fonction d'attaque CORRIGÉE avec protection anti-clics multiples
+    function attack() {
+      if (currentHP <= 0 || isAttacking) return;
+
+      isAttacking = true;
+
+      let hits = attackMode;
+      let actualHits = 0;
+      let rosesEarned = 0;
+      let wasCracked = tiger.classList.contains('cracked');
+
+      // Animer le marteau
+      animateHammer();
+
+      // Animer l'attaque spéciale pour les modes d'attaque élevés
+      if (attackMode >= 30) {
+        animateSpecialAttack();
+      }
+
+      playHitSound();
+      createHitParticles();
+      createImpactEffect();
+      updateCombo();
+
+      let animationType = 'hit';
+      let shakeType = 'screen-shake';
+      let animationDuration = 400;
+
+      if (attackMode >= 100) {
+        animationType = 'critical-hit';
+        shakeType = 'mega-shake';
+        animationDuration = 800;
+      } else if (attackMode >= 30) {
+        animationType = 'heavy-hit';
+        animationDuration = 600;
+      } else if (attackMode >= 10) {
+        animationType = 'heavy-hit';
+        animationDuration = 600;
+      }
+
+      tiger.classList.add(animationType);
+      if (shakeType) gameContainer.classList.add(shakeType);
+
+      for (let i = 0; i < hits && currentHP > 0; i++) {
+        coupCounter++;
+        actualHits++;
+        totalHits++;
+        jackpotHitsCounter++; // Incrémenter le compteur de coups pour le jackpot
+        dropPoolHitsCounter++; // Incrémenter le compteur de coups pour le pool de drop
+
+        // 1 coup = -1 point de vie
+        currentHP--;
+
+        hitsUntilCoin--;
+        if (hitsUntilCoin <= 0) {
+          rosesEarnedThisDiamond++;
+          rosesEarned++;
+          hitsUntilCoin = 4;
+        }
+      }
+
+      // Vérifier si on gagne le jackpot
+      checkJackpot();
+
+      // Vérifier si on gagne le pool de drop
+      checkDropPool();
+
+      if (rosesEarned > 0) {
+        showRoseGain(rosesEarned);
+      }
+
+      updateUI();
+
+      if (!wasCracked && tiger.classList.contains('cracked')) {
+        playCrackSound();
+      }
+
+      setTimeout(() => {
+        tiger.classList.remove(animationType);
+        if (shakeType) gameContainer.classList.remove(shakeType);
+        isAttacking = false;
+
+        if (currentHP <= 0) {
+          endGame();
+        }
+      }, animationDuration);
+    }
+
+    function showRoseGain(amount) {
+      const roseDisplay = document.createElement('div');
+      roseDisplay.className = 'coins-display';
+      roseDisplay.textContent = `+${amount} 🌹`;
+      tiger.parentElement.appendChild(roseDisplay);
+
+      setTimeout(() => {
+        roseDisplay.remove();
+      }, 1000);
+    }
+
+    function updateUI() {
+      // Mettre à jour le compteur de points de vie
+      hpValue.textContent = `${currentHP.toLocaleString()} / ${maxHP.toLocaleString()}`;
+
+      let difficultyName = "";
+      switch (currentDifficulty) {
+        case "level1":
+          difficultyName = "Niveau 1";
+          break;
+        case "level2":
+          difficultyName = "Niveau 2";
+          break;
+        case "level3":
+          difficultyName = "Niveau 3";
+          break;
+      }
+
+      if (currentHP === 0) {
+        tiger.className = "tiger broken " + currentDifficulty;
+        message.textContent = "💥 Le tigre magique a été dompté !";
+      } else {
+        if (maxHP - currentHP >= maxHP * 0.7) {
+          tiger.classList.add("cracked");
+          message.textContent = "⚠️ Le tigre magique commence à faiblir...";
+        } else {
+          tiger.classList.remove("cracked");
+          message.textContent = `Tigre magique ${difficultyName} - À tout moment le tigre peut être dompté...`;
+        }
+      }
+    }
+
+    function showVictoryPopup() {
+      let rewardText = "";
+      let victoryText = "";
+      let rewardImg = "";
+
+      // NOUVELLES RÉCOMPENSES
+      switch (currentDifficulty) {
+        case "level1":
+          rewardText = "Vous avez gagné 1088 pièces !";
+          victoryText = "Bravo ! Tu as dompté le premier tigre !";
+          rewardImg = "https://i.ibb.co/WvbQb5FL/IMG-7719-Photoroom.png";
+          break;
+        case "level2":
+          rewardText = "Vous avez gagné 5500 pièces !";
+          victoryText = "Incroyable ! Tu as vaincu le deuxième gardien !";
+          rewardImg = "https://i.ibb.co/vxKqg4m7/IMG-7717-Photoroom.png";
+          break;
+        case "level3":
+          rewardText = "Vous avez gagné 12000 pièces !";
+          victoryText = "LÉGENDAIRE ! Tu as remporté le trésor ultime !";
+          rewardImg = "https://i.ibb.co/YTYp66G9/IMG-7718-Photoroom.png";
+          break;
+      }
+
+      popupRewardImage.style.backgroundImage = `url('${rewardImg}')`;
+
+      // Message de victoire clair et épuré
+      popupRewardText.innerHTML = `
+        <div class="difficulty-badge ${currentDifficulty}">NIVEAU ${currentDifficulty.replace('level', '').toUpperCase()}</div><br>
+        <strong>RÉCOMPENSE :</strong><br>
+        ${rewardText}
+      `;
+
+      popupVictoryMessage.textContent = victoryText;
+
+      // Centrer la popup sur le jeu
+      const gameRect = gameContainer.getBoundingClientRect();
+      const popupContent = document.querySelector('.popup-content');
+
+      // Positionner la popup au centre du jeu
+      victoryPopup.style.display = 'flex';
+      setTimeout(() => {
+        victoryPopup.classList.add('active');
+      }, 10);
+    }
+
+    function closeVictoryPopup() {
+      victoryPopup.classList.remove('active');
+      setTimeout(() => {
+        victoryPopup.style.display = 'none';
+      }, 300);
+    }
+
+    function endGame() {
+      playBreakSound();
+
+      message.textContent = "💥 Félicitations ! Tu as dompté le tigre magique ! 🐯✨";
+
+      setTimeout(() => {
+        showVictoryPopup();
+      }, 500);
+
+      comboIndicator.style.display = "none";
+    }
+
+    function setAttackMode(mode) {
+      attackMode = mode;
+
+      document.querySelectorAll('.attack-mode-image').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const btnEl = document.getElementById(`mode${mode}`);
+      if (btnEl) btnEl.classList.add('active');
+
+      attackBtn.textContent = `Attaquer (${mode} coup${mode > 1 ? 's' : ''})`;
+    }
+
+    function setDifficulty(difficulty) {
+      currentDifficulty = difficulty;
+
+      // Mettre à jour l'apparence des boutons de difficulté
+      document.querySelectorAll('.difficulty-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`.difficulty-btn.${difficulty}`).classList.add('active');
+
+      // Mettre à jour l'apparence du tigre
+      tiger.className = "tiger " + difficulty;
+
+      // Réinitialiser le jeu avec la nouvelle difficulté
+      initGame();
+    }
+
+    function initGame() {
+      // NOUVEAUX POINTS DE VIE
+      switch (currentDifficulty) {
+        case "level1":
+          maxHP = 5000;
+          break;
+        case "level2":
+          maxHP = 20000;
+          break;
+        case "level3":
+          maxHP = 60000;
+          break;
+        default:
+          maxHP = 5000;
+          currentDifficulty = "level1";
+      }
+
+      currentHP = maxHP;
+      coupCounter = 0;
+      totalHits = 0;
+      hitsUntilCoin = 4;
+      rosesEarnedThisDiamond = 0;
+      combo = 0;
+      lastHitTime = 0;
+      isAttacking = false;
+
+      tiger.className = "tiger " + currentDifficulty;
+
+      let difficultyName = "";
+      switch (currentDifficulty) {
+        case "level1":
+          difficultyName = "Niveau 1";
+          break;
+        case "level2":
+          difficultyName = "Niveau 2";
+          break;
+        case "level3":
+          difficultyName = "Niveau 3";
+          break;
+      }
+      message.textContent = `Tigre magique ${difficultyName} - À tout moment le tigre peut être dompté...`;
+
+      // Fermer la popup si elle est ouverte
+      closeVictoryPopup();
+      comboIndicator.style.display = "none";
+
+      // reset des compteurs visibles (sécurité si tu veux les afficher autrement)
+      coupCounter = 0;
+      totalHits = 0;
+      hitsUntilCoin = 4;
+
+      // Mettre à jour l'affichage des points de vie
+      updateUI();
+    }
+
+    // Événements CORRIGÉS
+    document.getElementById("attackBtn").addEventListener("click", attack);
+    document.getElementById("resetBtn").addEventListener("click", initGame);
+
+    document.getElementById("mode1").addEventListener("click", () => setAttackMode(1));
+    document.getElementById("mode10").addEventListener("click", () => setAttackMode(10));
+    document.getElementById("mode30").addEventListener("click", () => setAttackMode(30));
+    document.getElementById("mode100").addEventListener("click", () => setAttackMode(100));
+
+    // Sélecteur de difficulté
+    document.querySelectorAll('.difficulty-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        setDifficulty(this.getAttribute('data-difficulty'));
+      });
+    });
+
+    // Fermer la popup
+    closePopupBtn.addEventListener('click', closeVictoryPopup);
+
+    // Fermer la popup en cliquant en dehors
+    victoryPopup.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeVictoryPopup();
+      }
+    });
+
+    // Raccourcis clavier
+    document.addEventListener('keydown', (e) => {
+      if (isAttacking) return;
+
+      switch (e.key) {
+        case ' ':
+        case 'Enter':
+          e.preventDefault();
+          attack();
+          break;
+        case '1':
+          setAttackMode(1);
+          break;
+        case '2':
+          setAttackMode(10);
+          break;
+        case '3':
+          setAttackMode(30);
+          break;
+        case '4':
+          setAttackMode(100);
+          break;
+        case 'r':
+        case 'R':
+          initGame();
+          break;
+        case 'Escape':
+          closeVictoryPopup();
+          break;
+      }
+    });
+
+    // Reset combo après inactivité
+    setInterval(() => {
+      const currentTime = Date.now();
+      if (currentTime - lastHitTime > 3000 && combo > 0) {
+        combo = 0;
+        comboIndicator.style.display = "none";
+      }
+    }, 1000);
+
+    // Initialiser le jackpot et le pool de drop
+    updateJackpot();
+    updateDropPool();
+
+    initGame();
+  </script>
+</body>
+</html>
